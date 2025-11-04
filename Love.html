@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>励志云朵爱心鼓励</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%); 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            overflow: hidden;
+            font-family: 'Microsoft YaHei', sans-serif;
+            cursor: pointer; /* 添加光标提示 */
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .heart-container { 
+            position: relative; 
+            width: 1000px; 
+            height: 900px; 
+        }
+        
+        .encourage-word { 
+            position: absolute; 
+            font-size: 16px; 
+            padding: 10px 15px; 
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(100, 149, 237, 0.3);
+            border-radius: 50% 50% 50% 30%; /* 云朵形状边框 */
+            transform: translate(-50%, -50%) scale(0.8); 
+            opacity: 0;
+            transition: all 2.5s cubic-bezier(0.2, 0.8, 0.3, 1.1);
+            background: linear-gradient(90deg, #4A90E2, #50C878, #FFD700, #FF6B6B, #9B59B6, #3498DB, #4A90E2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% 100%;
+            animation: rainbow 8s linear infinite;
+            z-index: 1;
+            text-align: center;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .encourage-word.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* 爱心轮廓线 */
+        .heart-outline {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 850px;
+            height: 770px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .title {
+            position: absolute;
+            top: 3%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+            text-shadow: 0 2px 10px rgba(74, 144, 226, 0.3);
+            z-index: 10;
+            background: linear-gradient(90deg, #4A90E2, #50C878, #FFD700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+        
+        /* 按钮样式 - 放在爱心中央 */
+        .reveal-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            padding: 15px 40px;
+            font-size: 20px;
+            background: linear-gradient(135deg, #4A90E2, #50C878);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.1);
+            opacity: 0;
+            z-index: 20;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        .reveal-button.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .reveal-button:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6);
+        }
+        
+        /* 弹窗样式 - 固定高度 */
+        .message-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .message-popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .message-content {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 500px;
+            height: 500px; /* 固定高度 */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        
+        .message-popup.show .message-content {
+            transform: translateY(0);
+        }
+        
+        .message-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #4A90E2;
+            flex-shrink: 0;
+        }
+        
+        .message-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 0;
+            max-height: 350px;
+        }
+        
+        .message-line {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+        
+        .message-line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .next-button {
+            padding: 12px 30px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #4A90E2, #50C878);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        
+        .next-button:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 特色边框样式 */
+        .special-border {
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(45deg, #FFD700, #FF6B6B, #9B59B6, #3498DB) border-box;
+            animation: borderGlow 2s infinite alternate;
+        }
+        
+        @keyframes borderGlow {
+            0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            100% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.7); }
+        }
+        
+        .countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FF6B6B;
+            margin: 10px 0;
+        }
+        
+        .surprise-border {
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(45deg, #FFD700, #50C878, #4A90E2, #9B59B6) border-box;
+            animation: surpriseGlow 3s infinite;
+        }
+        
+        @keyframes surpriseGlow {
+            0% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.7); }
+            33% { box-shadow: 0 0 20px rgba(80, 200, 120, 0.7); }
+            66% { box-shadow: 0 0 25px rgba(74, 144, 226, 0.7); }
+            100% { box-shadow: 0 0 15px rgba(155, 89, 182, 0.7); }
+        }
+        
+        .surprise-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #FF6B6B;
+            animation: textPulse 2s infinite;
+        }
+        
+        @keyframes textPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 图片样式 */
+        .message-image {
+            max-width: 180px;
+            max-height: 120px;
+            border-radius: 10px;
+            margin: 10px auto;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .message-image.show {
+            opacity: 1;
+        }
+        
+        /* 超级彩蛋按钮 */
+        .super-surprise-btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            background: linear-gradient(135deg, #FF6B6B, #FFD700);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            filter: blur(2px);
+            transition: all 0.5s ease;
+        }
+        
+        .super-surprise-btn:hover {
+            filter: blur(0);
+            transform: scale(1.1);
+        }
+        
+        .super-countdown {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FF6B6B;
+            margin: 15px 0;
+            animation: superPulse 1s infinite;
+        }
+        
+        @keyframes superPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 超级彩蛋样式 */
+        .super-surprise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #FF6B6B, #FFD700, #4A90E2, #50C878);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .super-surprise.show {
+            display: flex;
+        }
+        
+        .super-message {
+            position: absolute;
+            font-size: 18px;
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: fountainMessage 3s ease-out forwards;
+            font-weight: bold;
+            z-index: 1001;
+        }
+        
+        @keyframes fountainMessage {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            20% {
+                transform: translateY(70vh) scale(0.8);
+                opacity: 1;
+            }
+            40% {
+                transform: translateY(40vh) scale(1);
+                opacity: 1;
+            }
+            60% {
+                transform: translateY(10vh) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        /* 横屏诗句显示 */
+        .landscape-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1a2a6c, #b21f1f, #fdbb2d);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        
+        .landscape-message.show {
+            display: flex;
+        }
+        
+        .poem-line {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        
+        .poem-line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .inspiration-messages {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 2001;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        
+        .inspiration-messages.show {
+            display: flex;
+        }
+        
+        .inspiration-text {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        
+        .inspiration-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 最终告别消息 */
+        .final-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        
+        .final-message.show {
+            display: flex;
+        }
+        
+        .final-text {
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        
+        .final-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 1050px) {
+            .heart-container { 
+                width: 95vw; 
+                height: 85vh; 
+            }
+            .encourage-word { 
+                font-size: 14px; 
+                padding: 8px 12px; 
+            }
+            .heart-outline {
+                width: 85vw;
+                height: 77vw;
+            }
+            .title {
+                font-size: 24px;
+            }
+            .reveal-button {
+                padding: 12px 30px;
+                font-size: 18px;
+            }
+            .message-content {
+                width: 90vw;
+                height: 80vh;
+                padding: 20px 30px;
+            }
+            .message-image {
+                max-width: 150px;
+                max-height: 100px;
+            }
+            .poem-line {
+                font-size: 36px;
+            }
+            .inspiration-text {
+                font-size: 28px;
+            }
+            .final-text {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 轻快的背景音乐 - 使用公开的轻快音乐链接 -->
+    <audio id="bgMusic" loop>
+        <source src="https://music.163.com/song/media/outer/url?id=139774.mp3" type="audio/mpeg">
+        <!-- 备用音乐链接 -->
+        <source src="https://freetyst.ml/mp3/176203" type="audio/mpeg">
+    </audio>
+    
+    <!-- 超兽武装主题曲 - 使用公开链接 -->
+    <audio id="superMusic">
+        <source src="https://music.163.com/song/media/outer/url?id=27902124.mp3" type="audio/mpeg">
+        <!-- 备用链接 -->
+        <source src="https://freetyst.ml/mp3/145647" type="audio/mpeg">
+    </audio>
+    
+    <div class="container">
+        <div class="title">致勇敢追梦的你</div>
+        <div class="heart-container" id="heartContainer">
+            <svg class="heart-outline" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+                <path d="M50,30 
+                         C40,10 10,15 10,40 
+                         C10,60 30,75 50,90 
+                         C70,75 90,60 90,40 
+                         C90,15 60,10 50,30Z" 
+                      fill="none" stroke="#4A90E2" stroke-width="0.5" />
+            </svg>
+        </div>
+        <button class="reveal-button" id="revealButton">安心点开</button>
+    </div>
+
+    <!-- 超级彩蛋区域 -->
+    <div class="super-surprise" id="superSurprise">
+        <div class="super-countdown" id="superCountdown">10</div>
+    </div>
+
+    <!-- 横屏诗句显示区域 -->
+    <div class="landscape-message" id="landscapeMessage">
+        <div class="poem-line" id="poemLine1">愿你我未来，不负脚下星尘；</div>
+        <div class="poem-line" id="poemLine2">穹下耀星光</div>
+    </div>
+
+    <!-- 持续铺满屏幕的励志话语 -->
+    <div class="inspiration-messages" id="inspirationMessages">
+        <div class="inspiration-text" id="inspirationText1">每一次努力，都是幸运的伏笔</div>
+        <div class="inspiration-text" id="inspirationText2">你比自己想象的更强大</div>
+        <div class="inspiration-text" id="inspirationText3">坚持是通往成功最短的路</div>
+        <div class="inspiration-text" id="inspirationText4">今天的汗水是明天的收获</div>
+        <div class="inspiration-text" id="inspirationText5">勇敢追梦，全世界都会为你让路</div>
+    </div>
+
+    <!-- 最终告别消息 -->
+    <div class="final-message" id="finalMessage">
+        <div class="final-text" id="finalText">江湖路远，有缘再会！</div>
+    </div>
+
+    <div class="message-popup" id="messagePopup">
+        <div class="message-content">
+            <h3>给学弟学妹的话</h3>
+            
+            <div class="message-scroll-area" id="scrollArea">
+                <!-- 第一条消息和图片 -->
+                <div class="message-line" id="line1">学长走了，要照顾好自己。</div>
+                <img src="https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" class="message-image" id="img1" alt="彩虹">
+                
+                <!-- 第二条消息和图片 -->
+                <div class="message-line" id="line2">记住：不要轻易相信除父母之外的人哦！</div>
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" class="message-image" id="img2" alt="信任">
+                
+                <!-- 第三条消息和图片 -->
+                <div class="message-line" id="line3">别嫌我啰嗦，快说完啦。最后一句啦！</div>
+                <img src="https://images.unsplash.com/photo-1518481612222-68bbe828ecd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" class="message-image" id="img3" alt="花朵">
+                
+                <!-- 第四条消息和图片 -->
+                <div class="message-line" id="line4">记得按时吃饭，不要总熬夜。</div>
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" class="message-image" id="img4" alt="健康饮食">
+                
+                <!-- 第五条消息和图片 -->
+                <div class="message-line" id="line5">遇到困难不要怕，勇敢面对。</div>
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" class="message-image" id="img5" alt="山峰">
+                
+                <!-- 第六条消息和图片 -->
+                <div class="message-line" id="line6">保持善良，但也要学会保护自己。</div>
+                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" class="message-image" id="img6" alt="善良与保护">
+                
+                <!-- 终点站部分 -->
+                <div class="special-border message-line" id="line7">
+                    <div>终点站到了，出发！</div>
+                    <div class="countdown" id="countdown">3</div>
+                </div>
+                
+                <!-- 彩蛋部分 - 随机风景图片 -->
+                <div class="surprise-border message-line" id="surprise">
+                    <div class="surprise-text">向日葵要永远开心哦！~</div>
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" class="message-image" id="img8" alt="美丽风景">
+                    <button class="super-surprise-btn" id="superSurpriseBtn">超级彩蛋</button>
+                </div>
+            </div>
+            
+            <button class="next-button" id="nextButton">下一句</button>
+        </div>
+    </div>
+
+    <script>
+        // 励志鼓励话语列表
+        const encourageWords = [
+            "每一次努力，都是幸运的伏笔",
+            "你比自己想象的更强大",
+            "坚持是通往成功最短的路",
+            "今天的汗水是明天的收获",
+            "勇敢追梦，全世界都会为你让路",
+            "你的潜力无限，只管向前",
+            "困难只是暂时的，放弃才是永久的",
+            "相信自己，你能做到",
+            "每一步都是成长，每一天都是新生",
+            "你的坚持终将美好",
+            "梦想不会发光，发光的是追梦的你",
+            "逆风的方向更适合飞翔",
+            "不要等待机会，要创造机会",
+            "你的努力，时间看得见",
+            "每一次跌倒都是为了更好的站起",
+            "心中有光，脚下有路",
+            "未来可期，全力以赴",
+            "你的坚持，终将美好",
+            "努力的人，运气不会太差",
+            "生活不会辜负认真的人",
+            "你值得所有美好",
+            "做自己的太阳，无需借谁的光",
+            "坚持到底，就是胜利",
+            "你的能量超乎你想象",
+            "越努力，越幸运",
+            "所有的美好都在路上",
+            "你不勇敢，没人替你坚强",
+            "梦想还是要有的，万一实现了呢",
+            "今天的努力是明天的实力",
+            "心若向阳，无畏悲伤",
+            "你的坚持，终将美好"
+        ];
+
+        // 超级彩蛋鼓励话语 - 更多话语
+        const superEncourageWords = [
+            "你是最棒的！", "加油！", "永不放弃！", "相信自己！",
+            "你可以的！", "坚持就是胜利！", "未来可期！", "勇往直前！",
+            "梦想成真！", "一切皆有可能！", "你是独一无二的！", "继续前进！",
+            "成功在望！", "保持热情！", "永不退缩！", "创造奇迹！",
+            "超越自我！", "光芒万丈！", "前程似锦！", "无所不能！",
+            "永不言败！", "全力以赴！", "突破极限！", "闪耀光芒！",
+            "乘风破浪！", "势不可挡！", "战无不胜！", "勇攀高峰！",
+            "创造辉煌！", "改写历史！", "点燃梦想！", "照亮前方！"
+        ];
+
+        // 音乐控制
+        const bgMusic = document.getElementById('bgMusic');
+        const superMusic = document.getElementById('superMusic');
+
+        // 页面加载时自动播放背景音乐
+        window.addEventListener('load', function() {
+            // 设置音量
+            bgMusic.volume = 0.3;
+            
+            // 尝试自动播放音乐
+            const playPromise = bgMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // 自动播放成功
+                    console.log('音乐自动播放成功');
+                }).catch(error => {
+                    // 自动播放失败，等待用户交互
+                    console.log('自动播放失败:', error);
+                    
+                    // 添加点击事件，让用户点击页面后播放音乐
+                    const playOnInteraction = function() {
+                        bgMusic.play().then(() => {
+                            console.log('用户交互后音乐播放成功');
+                        }).catch(e => {
+                            console.log('用户交互后播放失败:', e);
+                        });
+                        
+                        // 移除事件监听器
+                        document.body.removeEventListener('click', playOnInteraction);
+                        document.body.removeEventListener('touchstart', playOnInteraction);
+                    };
+                    
+                    document.body.addEventListener('click', playOnInteraction);
+                    document.body.addEventListener('touchstart', playOnInteraction);
+                });
+            }
+        });
+
+        // 精确沿着爱心轮廓排列
+        function getHeartPositions(count) {
+            const positions = [];
+            const scale = 400;
+            const centerX = 500; 
+            const centerY = 450;
+            
+            // 生成爱心轮廓上的点
+            for (let i = 0; i < count; i++) {
+                const t = (i / count) * Math.PI * 2;
+                
+                // 爱心参数方程
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                
+                // 计算法线方向，使文字向外偏移
+                const dx = 16 * 3 * Math.pow(Math.sin(t), 2) * Math.cos(t);
+                const dy = 13 * Math.sin(t) - 10 * Math.sin(2*t) + 6 * Math.sin(3*t) + 4 * Math.sin(4*t);
+                
+                // 归一化法向量
+                const length = Math.sqrt(dx * dx + dy * dy);
+                const nx = dx / length;
+                const ny = dy / length;
+                
+                // 向外偏移一定距离，使文字在爱心轮廓外
+                const offset = 25;
+                
+                positions.push({
+                    x: centerX + (x * scale / 16) + (nx * offset),
+                    y: centerY + (y * scale / 16) + (ny * offset)
+                });
+            }
+            
+            return positions;
+        }
+
+        const container = document.getElementById('heartContainer');
+        const revealButton = document.getElementById('revealButton');
+        const messagePopup = document.getElementById('messagePopup');
+        const nextButton = document.getElementById('nextButton');
+        const countdownElement = document.getElementById('countdown');
+        const surpriseElement = document.getElementById('surprise');
+        const scrollArea = document.getElementById('scrollArea');
+        const superSurpriseBtn = document.getElementById('superSurpriseBtn');
+        const superSurprise = document.getElementById('superSurprise');
+        const superCountdown = document.getElementById('superCountdown');
+        const landscapeMessage = document.getElementById('landscapeMessage');
+        const poemLine1 = document.getElementById('poemLine1');
+        const poemLine2 = document.getElementById('poemLine2');
+        const inspirationMessages = document.getElementById('inspirationMessages');
+        const inspirationTexts = document.querySelectorAll('.inspiration-text');
+        const finalMessage = document.getElementById('finalMessage');
+        const finalText = document.getElementById('finalText');
+        
+        const positions = getHeartPositions(encourageWords.length);
+
+        // 按顺序排列鼓励话语 - 降低速度到400ms
+        encourageWords.forEach((word, index) => {
+            const span = document.createElement('span');
+            span.className = 'encourage-word';
+            span.textContent = word;
+            container.appendChild(span);
+
+            const target = positions[index];
+            
+            // 使用递增延迟 - 从200ms增加到400ms
+            setTimeout(() => {
+                span.style.left = `${target.x}px`;
+                span.style.top = `${target.y}px`;
+                span.classList.add('show');
+                
+                // 当最后一个文字显示后，显示按钮
+                if (index === encourageWords.length - 1) {
+                    setTimeout(() => {
+                        revealButton.classList.add('show');
+                    }, 1000);
+                }
+            }, index * 400); // 降低速度
+        });
+
+        // 弹窗消息逐条显示逻辑
+        let currentLine = 0;
+        const messageLines = document.querySelectorAll('.message-line');
+        const messageImages = document.querySelectorAll('.message-image');
+        const totalLines = messageLines.length;
+        
+        // 隐藏所有消息行、图片和彩蛋
+        messageLines.forEach(line => {
+            line.style.display = 'none';
+        });
+        messageImages.forEach(img => {
+            img.style.display = 'none';
+        });
+        surpriseElement.style.display = 'none';
+        
+        // 显示第一条消息
+        if (messageLines.length > 0) {
+            messageLines[0].style.display = 'block';
+            setTimeout(() => {
+                messageLines[0].classList.add('show');
+            }, 100);
+        }
+        
+        // 下一句按钮点击事件
+        nextButton.addEventListener('click', () => {
+            // 隐藏当前行和对应的图片
+            if (currentLine < totalLines) {
+                messageLines[currentLine].classList.remove('show');
+                if (currentLine < messageImages.length) {
+                    messageImages[currentLine].classList.remove('show');
+                }
+            }
+            
+            currentLine++;
+            
+            // 显示下一行和对应的图片
+            if (currentLine < totalLines) {
+                setTimeout(() => {
+                    messageLines[currentLine].style.display = 'block';
+                    setTimeout(() => {
+                        messageLines[currentLine].classList.add('show');
+                    }, 100);
+                    
+                    // 显示对应的图片
+                    if (currentLine < messageImages.length) {
+                        messageImages[currentLine].style.display = 'block';
+                        setTimeout(() => {
+                            messageImages[currentLine].classList.add('show');
+                        }, 300);
+                    }
+                    
+                    // 滚动到底部
+                    setTimeout(() => {
+                        scrollArea.scrollTop = scrollArea.scrollHeight;
+                    }, 400);
+                }, 300);
+            }
+            
+            // 如果是倒数第二行（终点站到了），开始倒计时
+            if (currentLine === totalLines - 2) {
+                nextButton.style.display = 'none';
+                startCountdown();
+            }
+            
+            // 如果是最后一行，隐藏按钮
+            if (currentLine === totalLines - 1) {
+                nextButton.style.display = 'none';
+            }
+        });
+
+        // 倒计时函数
+        function startCountdown() {
+            let count = 3;
+            countdownElement.textContent = count;
+            
+            const countdownInterval = setInterval(() => {
+                count--;
+                countdownElement.textContent = count;
+                
+                if (count <= 0) {
+                    clearInterval(countdownInterval);
+                    // 显示彩蛋
+                    setTimeout(() => {
+                        surpriseElement.style.display = 'block';
+                        setTimeout(() => {
+                            surpriseElement.classList.add('show');
+                            // 显示风景图片
+                            document.getElementById('img8').style.display = 'block';
+                            setTimeout(() => {
+                                document.getElementById('img8').classList.add('show');
+                                // 滚动到底部
+                                scrollArea.scrollTop = scrollArea.scrollHeight;
+                            }, 300);
+                        }, 100);
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        // 超级彩蛋按钮点击事件
+        superSurpriseBtn.addEventListener('click', function() {
+            // 关闭当前弹窗
+            messagePopup.classList.remove('show');
+            
+            // 显示超级彩蛋
+            superSurprise.classList.add('show');
+            
+            // 开始超级彩蛋倒计时
+            startSuperCountdown();
+        });
+
+        // 超级彩蛋倒计时
+        function startSuperCountdown() {
+            let count = 10;
+            superCountdown.textContent = count;
+            
+            const superCountdownInterval = setInterval(() => {
+                count--;
+                superCountdown.textContent = count;
+                
+                if (count <= 0) {
+                    clearInterval(superCountdownInterval);
+                    // 播放超兽武装主题曲
+                    superMusic.volume = 0.7;
+                    superMusic.play();
+                    
+                    // 先显示横屏诗句
+                    showLandscapeMessage();
+                }
+            }, 1000);
+        }
+
+        // 显示横屏诗句
+        function showLandscapeMessage() {
+            // 隐藏超级彩蛋
+            superSurprise.classList.remove('show');
+            
+            // 显示横屏诗句
+            landscapeMessage.classList.add('show');
+            
+            // 显示第一句诗
+            setTimeout(() => {
+                poemLine1.classList.add('show');
+                
+                // 3秒后显示第二句诗
+                setTimeout(() => {
+                    poemLine2.classList.add('show');
+                    
+                    // 3秒后显示持续铺满屏幕的励志话语
+                    setTimeout(() => {
+                        showInspirationMessages();
+                    }, 3000);
+                }, 3000);
+            }, 500);
+        }
+
+        // 显示持续铺满屏幕的励志话语
+        function showInspirationMessages() {
+            // 隐藏横屏诗句
+            landscapeMessage.classList.remove('show');
+            
+            // 显示励志话语
+            inspirationMessages.classList.add('show');
+            
+            // 依次显示每条励志话语
+            let currentText = 0;
+            const textInterval = setInterval(() => {
+                if (currentText < inspirationTexts.length) {
+                    // 隐藏所有文本
+                    inspirationTexts.forEach(text => {
+                        text.classList.remove('show');
+                    });
+                    
+                    // 显示当前文本
+                    inspirationTexts[currentText].classList.add('show');
+                    
+                    currentText++;
+                } else {
+                    // 循环显示3次后开始喷泉效果
+                    clearInterval(textInterval);
+                    setTimeout(() => {
+                        inspirationMessages.classList.remove('show');
+                        // 重新显示超级彩蛋并开始喷泉
+                        superSurprise.classList.add('show');
+                        startFountainMessages();
+                    }, 3000);
+                }
+            }, 2000); // 每2秒切换一次
+        }
+
+        // 喷泉式弹出鼓励话语
+        function startFountainMessages() {
+            superCountdown.style.display = 'none';
+            
+            // 创建多个喷泉源
+            const fountainCount = 5;
+            const fountains = [];
+            
+            for (let i = 0; i < fountainCount; i++) {
+                fountains.push({
+                    x: (i + 1) * (100 / (fountainCount + 1)),
+                    interval: setInterval(() => createFountainMessage(i), 300)
+                });
+            }
+            
+            // 30秒后停止并显示最终告别消息
+            setTimeout(() => {
+                fountains.forEach(fountain => {
+                    clearInterval(fountain.interval);
+                });
+                
+                // 显示最终告别消息
+                showFinalMessage();
+            }, 30000);
+        }
+
+        // 创建喷泉消息
+        function createFountainMessage(fountainIndex) {
+            const message = document.createElement('div');
+            message.className = 'super-message';
+            message.textContent = superEncourageWords[Math.floor(Math.random() * superEncourageWords.length)];
+            
+            // 喷泉位置
+            const fountainPositions = [20, 35, 50, 65, 80];
+            const left = fountainPositions[fountainIndex] + (Math.random() * 10 - 5);
+            message.style.left = left + '%';
+            
+            // 随机颜色
+            const colors = ['#FF6B6B', '#4A90E2', '#50C878', '#FFD700', '#9B59B6', '#FF1493', '#00CED1'];
+            message.style.background = colors[Math.floor(Math.random() * colors.length)];
+            message.style.color = 'white';
+            message.style.fontSize = (16 + Math.random() * 10) + 'px';
+            
+            superSurprise.appendChild(message);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                if (message.parentNode) {
+                    message.remove();
+                }
+            }, 3000);
+        }
+
+        // 显示最终告别消息
+        function showFinalMessage() {
+            // 隐藏超级彩蛋
+            superSurprise.classList.remove('show');
+            
+            // 显示最终告别消息
+            finalMessage.classList.add('show');
+            
+            // 显示告别文本
+            setTimeout(() => {
+                finalText.classList.add('show');
+            }, 500);
+        }
+
+        // 按钮点击事件
+        revealButton.addEventListener('click', () => {
+            messagePopup.classList.add('show');
+        });
+
+        // 点击弹窗外部关闭弹窗
+        messagePopup.addEventListener('click', (e) => {
+            if (e.target === messagePopup) {
+                messagePopup.classList.remove('show');
+                // 重置弹窗状态
+                currentLine = 0;
+                messageLines.forEach((line, index) => {
+                    line.classList.remove('show');
+                    line.style.display = index === 0 ? 'block' : 'none';
+                    if (index === 0) {
+                        setTimeout(() => {
+                            line.classList.add('show');
+                        }, 100);
+                    }
+                });
+                messageImages.forEach(img => {
+                    img.classList.remove('show');
+                    img.style.display = 'none';
+                });
+                nextButton.style.display = 'block';
+                surpriseElement.style.display = 'none';
+                surpriseElement.classList.remove('show');
+                countdownElement.textContent = '3';
+                scrollArea.scrollTop = 0;
+            }
+        });
+    </script>
+</body>
+</html>
